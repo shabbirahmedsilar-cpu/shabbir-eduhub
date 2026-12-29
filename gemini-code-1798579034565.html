@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Study & Teaching Hub</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <header>
+    <nav class="container navbar">
+      <a href="#" class="logo">EduHub</a>
+      <ul class="nav-links">
+        <li><a href="#resources">Resources</a></li>
+        <li><a href="#notes">Exam Notes</a></li>
+        <li><a href="#quiz">Quizzes</a></li>
+        <li><a href="#blog">Blog</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="container">
+        <h1>Learn, Practice & Teach Better</h1>
+        <p>Free downloadable worksheets, competitive exam notes, interactive quizzes, and practical study guides.</p>
+        <div class="hero-buttons">
+          <a href="#resources" class="btn btn-primary">Browse PDFs</a>
+          <a href="#quiz" class="btn btn-secondary">Take a Quiz</a>
+        </div>
+      </div>
+    </section>
+
+    <section id="resources" class="container section">
+      <h2>Teaching Resources & PDFs</h2>
+      <div class="filter-bar">
+        <button class="filter-btn active" onclick="filterCards('all', this)">All</button>
+        <button class="filter-btn" onclick="filterCards('english', this)">English</button>
+        <button class="filter-btn" onclick="filterCards('gk', this)">GK & Notes</button>
+        <button class="filter-btn" onclick="filterCards('worksheet', this)">Worksheets</button>
+      </div>
+
+      <div class="card-grid" id="resource-grid">
+        <article class="card" data-category="worksheet english">
+          <span class="tag">Worksheet • PDF</span>
+          <h3>Primary English Practice Sheet</h3>
+          <p>Simple phonics, CVC words, and reading exercises for beginners.</p>
+          <a href="assets/pdfs/sample-worksheet.pdf" download class="btn btn-small">Download PDF</a>
+        </article>
+
+        <article class="card" data-category="gk">
+          <span class="tag">Exam Notes • PDF</span>
+          <h3>Static GK Revision Notes</h3>
+          <p>Concise one-liner notes formatted for quick exam revision.</p>
+          <a href="assets/pdfs/sample-notes.pdf" download class="btn btn-small">Download PDF</a>
+        </article>
+
+        <article class="card" data-category="english">
+          <span class="tag">Grammar • PDF</span>
+          <h3>English Grammar Quick Guide</h3>
+          <p>Tenses, articles, and common exam rules with examples.</p>
+          <a href="assets/pdfs/grammar-guide.pdf" download class="btn btn-small">Download PDF</a>
+        </article>
+      </div>
+    </section>
+
+    <section id="quiz" class="container section quiz-section">
+      <h2>Quick Practice Quiz</h2>
+      <div class="quiz-box" id="quiz-box">
+        <p id="question-text">Loading question...</p>
+        <div id="options-container" class="options"></div>
+        <p id="quiz-feedback" class="feedback"></p>
+        <button id="next-btn" class="btn btn-primary" onclick="nextQuestion()" style="display:none;">Next Question</button>
+      </div>
+    </section>
+
+    <section id="blog" class="container section">
+      <h2>Latest Blog Posts</h2>
+      <div class="card-grid">
+        <article class="card">
+          <span class="tag">Study Strategy</span>
+          <h3>How to Revise Daily While Working Full-Time</h3>
+          <p>A practical routine for balancing daily responsibilities and exam prep.</p>
+          <a href="#" class="text-link">Read more →</a>
+        </article>
+        <article class="card">
+          <span class="tag">Teaching</span>
+          <h3>Activity-Based English for Beginners</h3>
+          <p>Simple classroom ideas that help every student learn at their own pace.</p>
+          <a href="#" class="text-link">Read more →</a>
+        </article>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container">
+      <p>© 2026 EduHub. Built and hosted on GitHub Pages.</p>
+    </div>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
