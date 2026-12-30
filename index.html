@@ -3,87 +3,163 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Study & Teaching Hub</title>
+  <title>PrepSphere - Study & Teaching Hub</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Playfair+Display:ital,wght@1,600;1,700&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="style.css" />
 </head>
 <body>
-  <header>
-    <nav class="container navbar">
-      <a href="#" class="logo">EduHub</a>
+  <div class="bg-glow bg-glow-1"></div>
+  <div class="bg-glow bg-glow-2"></div>
+
+  <header class="header-wrap">
+    <nav class="navbar">
+      <a href="#" class="logo">
+        <!-- PrepSphere Custom Logo (Book + Orbit Ring + Dot) -->
+        <svg width="36" height="36" viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg" aria-label="PrepSphere logo">
+          <circle cx="48" cy="50" r="32" fill="#0b0f14"/>
+          <ellipse cx="48" cy="54" rx="40" ry="15" transform="rotate(-18 48 54)" stroke="#22d3ee" stroke-width="5"/>
+          <path d="M27 38C35 36 42 38 48 43V66C42 61 35 59 27 61V38Z" fill="#ffffff"/>
+          <path d="M69 38C61 36 54 38 48 43V66C54 61 61 59 69 61V38Z" fill="#c6ff4a"/>
+          <circle cx="78" cy="24" r="7" fill="#c6ff4a"/>
+        </svg>
+        PrepSphere
+      </a>
+
       <ul class="nav-links">
         <li><a href="#resources">Resources</a></li>
-        <li><a href="#notes">Exam Notes</a></li>
+        <li><a href="#features">Exam Notes</a></li>
         <li><a href="#quiz">Quizzes</a></li>
-        <li><a href="#blog">Blog</a></li>
+        <li><a href="#blog">Blogs</a></li>
       </ul>
+
+      <div class="nav-actions">
+        <a href="#resources" class="btn btn-glow btn-nav">Explore PDFs →</a>
+      </div>
     </nav>
   </header>
 
   <main>
-    <section class="hero">
-      <div class="container">
-        <h1>Learn, Practice & Teach Better</h1>
-        <p>Free downloadable worksheets, competitive exam notes, interactive quizzes, and practical study guides.</p>
-        <div class="hero-buttons">
-          <a href="#resources" class="btn btn-primary">Browse PDFs</a>
-          <a href="#quiz" class="btn btn-secondary">Take a Quiz</a>
+    <!-- Hero Section -->
+    <section class="hero container">
+      <div class="announcement-pill">
+        <span class="dot"></span>
+        <span class="badge-new">New</span>
+        <span>PrepSphere Study Hub is live ›</span>
+      </div>
+
+      <h1>
+        Knowledge that<br />
+        <span class="accent-serif">expands</span> your sphere.
+      </h1>
+
+      <p class="hero-sub">
+        Free downloadable teaching resources, competitive exam notes, interactive quizzes, and educational blogs.
+      </p>
+
+      <div class="hero-buttons">
+        <a href="#resources" class="btn btn-glow">Browse Free PDFs →</a>
+        <a href="#quiz" class="btn btn-ghost">Take Daily Quiz</a>
+      </div>
+
+      <!-- Glowing Globe Visual -->
+      <div class="globe-stage">
+        <div class="orbit orbit-1"></div>
+        <div class="orbit orbit-2"></div>
+
+        <div class="globe-sphere">
+          <div class="globe-grid"></div>
+          <div class="globe-shine"></div>
         </div>
+
+        <div class="float-tag tag-tl">GK &amp; Current Affairs</div>
+        <div class="float-tag tag-tr">English Worksheets</div>
+        <div class="float-tag tag-bl">Exam Revision Notes</div>
+        <div class="float-tag tag-br">Daily Mock Quizzes</div>
+      </div>
+
+      <!-- 3 Highlight Cards -->
+      <div id="features" class="feature-grid">
+        <article class="glass-card">
+          <div class="icon-box">📄</div>
+          <h3>Teaching Resources</h3>
+          <p>Downloadable worksheets, phonics, and grammar guides for learners.</p>
+        </article>
+
+        <article class="glass-card">
+          <div class="icon-box">📘</div>
+          <h3>Competitive Exam Notes</h3>
+          <p>Static GK, revision summaries, and syllabus notes in PDF format.</p>
+        </article>
+
+        <article class="glass-card">
+          <div class="icon-box">✅</div>
+          <h3>Interactive Quizzes</h3>
+          <p>Practice tests with instant feedback and clear explanations.</p>
+        </article>
       </div>
     </section>
 
+    <!-- Downloadable PDFs Section -->
     <section id="resources" class="container section">
-      <h2>Teaching Resources & PDFs</h2>
-      <div class="filter-bar">
-        <button class="filter-btn active" onclick="filterCards('all', this)">All</button>
-        <button class="filter-btn" onclick="filterCards('english', this)">English</button>
-        <button class="filter-btn" onclick="filterCards('gk', this)">GK & Notes</button>
-        <button class="filter-btn" onclick="filterCards('worksheet', this)">Worksheets</button>
+      <div class="section-head">
+        <h2>Teaching Resources &amp; PDFs</h2>
+        <div class="filter-bar">
+          <button class="filter-btn active" onclick="filterCards('all', this)">All</button>
+          <button class="filter-btn" onclick="filterCards('english', this)">English</button>
+          <button class="filter-btn" onclick="filterCards('gk', this)">GK &amp; Notes</button>
+          <button class="filter-btn" onclick="filterCards('worksheet', this)">Worksheets</button>
+        </div>
       </div>
 
       <div class="card-grid" id="resource-grid">
-        <article class="card" data-category="worksheet english">
+        <article class="glass-card" data-category="worksheet english">
           <span class="tag">Worksheet • PDF</span>
           <h3>Primary English Practice Sheet</h3>
           <p>Simple phonics, CVC words, and reading exercises for beginners.</p>
-          <a href="assets/pdfs/sample-worksheet.pdf" download class="btn btn-small">Download PDF</a>
+          <a href="assets/pdfs/sample-worksheet.pdf" download class="btn btn-glow btn-small">Download PDF</a>
         </article>
 
-        <article class="card" data-category="gk">
+        <article class="glass-card" data-category="gk">
           <span class="tag">Exam Notes • PDF</span>
           <h3>Static GK Revision Notes</h3>
           <p>Concise one-liner notes formatted for quick exam revision.</p>
-          <a href="assets/pdfs/sample-notes.pdf" download class="btn btn-small">Download PDF</a>
+          <a href="assets/pdfs/sample-notes.pdf" download class="btn btn-glow btn-small">Download PDF</a>
         </article>
 
-        <article class="card" data-category="english">
+        <article class="glass-card" data-category="english">
           <span class="tag">Grammar • PDF</span>
           <h3>English Grammar Quick Guide</h3>
           <p>Tenses, articles, and common exam rules with examples.</p>
-          <a href="assets/pdfs/grammar-guide.pdf" download class="btn btn-small">Download PDF</a>
+          <a href="assets/pdfs/grammar-guide.pdf" download class="btn btn-glow btn-small">Download PDF</a>
         </article>
       </div>
     </section>
 
-    <section id="quiz" class="container section quiz-section">
+    <!-- Interactive Quiz Section -->
+    <section id="quiz" class="container section">
       <h2>Quick Practice Quiz</h2>
-      <div class="quiz-box" id="quiz-box">
-        <p id="question-text">Loading question...</p>
+      <div class="glass-card quiz-box" id="quiz-box">
+        <p id="question-text" class="quiz-q">Loading question...</p>
         <div id="options-container" class="options"></div>
         <p id="quiz-feedback" class="feedback"></p>
-        <button id="next-btn" class="btn btn-primary" onclick="nextQuestion()" style="display:none;">Next Question</button>
+        <button id="next-btn" class="btn btn-glow" onclick="nextQuestion()" style="display:none;">Next Question</button>
       </div>
     </section>
 
+    <!-- Blog Section -->
     <section id="blog" class="container section">
       <h2>Latest Blog Posts</h2>
       <div class="card-grid">
-        <article class="card">
+        <article class="glass-card">
           <span class="tag">Study Strategy</span>
           <h3>How to Revise Daily While Working Full-Time</h3>
           <p>A practical routine for balancing daily responsibilities and exam prep.</p>
           <a href="#" class="text-link">Read more →</a>
         </article>
-        <article class="card">
+
+        <article class="glass-card">
           <span class="tag">Teaching</span>
           <h3>Activity-Based English for Beginners</h3>
           <p>Simple classroom ideas that help every student learn at their own pace.</p>
@@ -95,7 +171,7 @@
 
   <footer>
     <div class="container">
-      <p>© 2026 EduHub. Built and hosted on GitHub Pages.</p>
+      <p>© 2026 PrepSphere. Built and hosted on GitHub Pages.</p>
     </div>
   </footer>
 
