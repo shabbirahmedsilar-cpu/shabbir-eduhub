@@ -7,7 +7,6 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Playfair+Display:ital,wght@1,600;1,700&display=swap" rel="stylesheet" />
-  <!-- Real 3D Globe Library -->
   <script src="https://unpkg.com/globe.gl"></script>
   <style>
     :root {
@@ -47,6 +46,7 @@
 
     .container { max-width: 1080px; margin: 0 auto; padding: 0 20px; position: relative; z-index: 1; }
 
+    /* Navbar */
     .header-wrap {
       position: sticky;
       top: 14px;
@@ -89,6 +89,7 @@
     }
     .nav-links a:hover { color: var(--text); }
 
+    /* Buttons */
     .btn {
       display: inline-flex;
       align-items: center;
@@ -114,8 +115,10 @@
       color: var(--text);
       border: 1px solid var(--border);
     }
-    .btn-small { padding: 8px 16px; font-size: 0.84rem; margin-top: 14px; }
+    .btn-ghost:hover { border-color: rgba(167, 243, 117, 0.45); }
+    .btn-small { padding: 8px 14px; font-size: 0.82rem; }
 
+    /* Hero */
     .hero { text-align: center; padding: 54px 20px 36px; }
     .announcement-pill {
       display: inline-flex;
@@ -158,26 +161,19 @@
     }
     .hero-buttons { display: flex; justify-content: center; gap: 12px; flex-wrap: wrap; }
 
-    /* Real 3D Globe Stage */
+    /* 3D Globe */
     .globe-stage {
       position: relative;
       width: 100%;
       max-width: 680px;
       height: 360px;
-      margin: 26px auto 24px;
+      margin: 26px auto 12px;
       display: flex;
       align-items: center;
       justify-content: center;
     }
-    #globeViz {
-      width: 100%;
-      height: 100%;
-      cursor: grab;
-      touch-action: pan-y;
-    }
+    #globeViz { width: 100%; height: 100%; cursor: grab; touch-action: pan-y; }
     #globeViz:active { cursor: grabbing; }
-
-    /* Glowing Holographic Base Ring */
     .globe-base {
       position: absolute;
       bottom: 14px;
@@ -191,7 +187,6 @@
       pointer-events: none;
       box-shadow: 0 0 30px rgba(34, 197, 94, 0.3);
     }
-
     .float-tag {
       position: absolute;
       padding: 7px 14px;
@@ -210,14 +205,14 @@
     .tag-tr { top: 24px; right: 2%; }
     .tag-bl { bottom: 38px; left: 2%; }
     .tag-br { bottom: 38px; right: 2%; }
-
     .globe-hint {
       font-size: 0.78rem;
       color: var(--muted);
-      margin-bottom: 28px;
+      margin-bottom: 30px;
       opacity: 0.85;
     }
 
+    /* Grids & Cards */
     .feature-grid,
     .card-grid {
       display: grid;
@@ -256,6 +251,12 @@
       letter-spacing: 0.5px;
       margin-bottom: 6px;
     }
+    .card-actions {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-top: 14px;
+    }
     .text-link {
       display: inline-block;
       margin-top: 12px;
@@ -265,6 +266,73 @@
       font-size: 0.88rem;
     }
 
+    /* E-Library Book Grid */
+    .book-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(210px, 1fr));
+      gap: 20px;
+    }
+    .book-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 14px;
+      display: flex;
+      flex-direction: column;
+      backdrop-filter: blur(12px);
+      transition: border-color 0.2s, transform 0.2s;
+    }
+    .book-card:hover { border-color: rgba(167, 243, 117, 0.45); transform: translateY(-3px); }
+    .book-cover {
+      width: 100%;
+      aspect-ratio: 2 / 3;
+      border-radius: 10px;
+      overflow: hidden;
+      margin-bottom: 12px;
+      border: 1px solid rgba(134, 239, 172, 0.2);
+      background: linear-gradient(155deg, #134e3a 0%, #071e16 100%);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      padding: 16px;
+      text-align: left;
+      position: relative;
+    }
+    .book-cover img {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+    .cover-badge {
+      font-size: 0.65rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.6px;
+      color: var(--lime);
+    }
+    .cover-title {
+      font-size: 1.05rem;
+      font-weight: 700;
+      color: #f3faf5;
+      line-height: 1.25;
+    }
+    .cover-sub {
+      font-size: 0.72rem;
+      color: #b7d3c2;
+    }
+    .book-card h3 { font-size: 0.98rem; margin-bottom: 4px; color: var(--text); }
+    .book-meta { font-size: 0.8rem; color: var(--muted); margin-bottom: 10px; }
+    .book-actions {
+      margin-top: auto;
+      display: flex;
+      flex-direction: column;
+      gap: 7px;
+    }
+    .book-actions .btn { width: 100%; padding: 8px 12px; font-size: 0.82rem; }
+
+    /* Sections */
     .section { padding: 48px 20px; }
     .section h2 { font-size: 1.55rem; margin-bottom: 18px; }
     .section-head {
@@ -293,23 +361,53 @@
       font-weight: 600;
     }
 
-    .quiz-box { max-width: 680px; }
-    .quiz-q { font-size: 1.05rem; color: var(--text); font-weight: 600; margin-bottom: 14px; }
-    .options { display: flex; flex-direction: column; gap: 10px; margin-bottom: 14px; }
-    .option-btn {
-      text-align: left;
-      padding: 11px 14px;
-      border: 1px solid var(--border);
-      border-radius: 10px;
-      background: rgba(5, 15, 11, 0.65);
-      color: var(--text);
-      cursor: pointer;
-      font-size: 0.92rem;
+    /* PDF Reader Modal */
+    .modal-overlay {
+      position: fixed;
+      inset: 0;
+      background: rgba(3, 10, 7, 0.88);
+      backdrop-filter: blur(8px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      z-index: 100;
+      padding: 16px;
     }
-    .option-btn:hover { border-color: var(--lime); }
-    .option-btn.correct { background: rgba(22, 163, 74, 0.25); border-color: #4ade80; color: #dcfce7; }
-    .option-btn.wrong { background: rgba(220, 38, 38, 0.22); border-color: #f87171; color: #fee2e2; }
-    .feedback { font-weight: 600; margin-bottom: 12px; font-size: 0.9rem; }
+    .modal-overlay.open { display: flex; }
+    .modal-box {
+      width: 100%;
+      max-width: 900px;
+      height: 86vh;
+      background: #0a1f16;
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+    }
+    .modal-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 12px 16px;
+      border-bottom: 1px solid var(--border);
+    }
+    .modal-head span { font-weight: 600; font-size: 0.95rem; }
+    .modal-close {
+      background: rgba(255, 255, 255, 0.08);
+      border: 1px solid var(--border);
+      color: var(--text);
+      padding: 5px 12px;
+      border-radius: 8px;
+      cursor: pointer;
+      font-size: 0.85rem;
+    }
+    .modal-frame {
+      flex: 1;
+      width: 100%;
+      border: none;
+      background: #111;
+    }
 
     footer {
       text-align: center;
@@ -329,6 +427,9 @@
       .tag-tr { top: 12px; right: 0; }
       .tag-bl { bottom: 26px; left: 0; }
       .tag-br { bottom: 26px; right: 0; }
+      .book-grid { grid-template-columns: repeat(2, 1fr); gap: 12px; }
+      .book-cover { padding: 12px; }
+      .cover-title { font-size: 0.9rem; }
     }
   </style>
 </head>
@@ -351,13 +452,12 @@
 
       <ul class="nav-links">
         <li><a href="#resources">Resources</a></li>
-        <li><a href="#features">Exam Notes</a></li>
-        <li><a href="#quiz">Quizzes</a></li>
+        <li><a href="#elibrary">E-Library</a></li>
         <li><a href="#blog">Blogs</a></li>
       </ul>
 
       <div class="nav-actions">
-        <a href="#resources" class="btn btn-glow btn-nav">Explore PDFs →</a>
+        <a href="#elibrary" class="btn btn-glow btn-nav">Open E-Library →</a>
       </div>
     </nav>
   </header>
@@ -367,7 +467,7 @@
       <div class="announcement-pill">
         <span class="dot"></span>
         <span class="badge-new">New</span>
-        <span>PrepSphere Study Hub is live ›</span>
+        <span>E-Library &amp; Study Hub is live ›</span>
       </div>
 
       <h1>
@@ -376,55 +476,54 @@
       </h1>
 
       <p class="hero-sub">
-        Free downloadable teaching resources, competitive exam notes, interactive quizzes, and educational blogs.
+        Free teaching resources, competitive exam notes, a curated E-Library with PDF books, and practical study blogs.
       </p>
 
       <div class="hero-buttons">
-        <a href="#resources" class="btn btn-glow">Browse Free PDFs →</a>
-        <a href="#quiz" class="btn btn-ghost">Take Daily Quiz</a>
+        <a href="#elibrary" class="btn btn-glow">Browse E-Library →</a>
+        <a href="#resources" class="btn btn-ghost">Teaching Resources</a>
       </div>
 
-      <!-- Real 3D Interactive Globe -->
       <div class="globe-stage">
         <div id="globeViz"></div>
         <div class="globe-base"></div>
-
         <div class="float-tag tag-tl">GK &amp; Current Affairs</div>
         <div class="float-tag tag-tr">English Worksheets</div>
         <div class="float-tag tag-bl">Exam Revision Notes</div>
-        <div class="float-tag tag-br">Daily Mock Quizzes</div>
+        <div class="float-tag tag-br">E-Library Books</div>
       </div>
       <p class="globe-hint">Drag / swipe the globe to rotate</p>
 
-      <div id="features" class="feature-grid">
+      <div class="feature-grid">
         <article class="glass-card">
           <div class="icon-box">📄</div>
           <h3>Teaching Resources</h3>
-          <p>Downloadable worksheets, phonics, and grammar guides for learners.</p>
+          <p>Worksheets, phonics sheets, and grammar guides for Classes 1–5.</p>
         </article>
 
         <article class="glass-card">
           <div class="icon-box">📘</div>
           <h3>Competitive Exam Notes</h3>
-          <p>Static GK, revision summaries, and syllabus notes in PDF format.</p>
+          <p>Subject-wise one-liner notes and concise revision PDFs.</p>
         </article>
 
         <article class="glass-card">
-          <div class="icon-box">✅</div>
-          <h3>Interactive Quizzes</h3>
-          <p>Practice tests with instant feedback and clear explanations.</p>
+          <div class="icon-box">📚</div>
+          <h3>E-Library</h3>
+          <p>Read PDF books online right here or download selected titles.</p>
         </article>
       </div>
     </section>
 
+    <!-- Teaching Resources & Exam Notes -->
     <section id="resources" class="container section">
       <div class="section-head">
-        <h2>Teaching Resources &amp; PDFs</h2>
+        <h2>Teaching Resources &amp; Exam Notes</h2>
         <div class="filter-bar">
-          <button class="filter-btn active" onclick="filterCards('all', this)">All</button>
-          <button class="filter-btn" onclick="filterCards('english', this)">English</button>
-          <button class="filter-btn" onclick="filterCards('gk', this)">GK &amp; Notes</button>
-          <button class="filter-btn" onclick="filterCards('worksheet', this)">Worksheets</button>
+          <button class="filter-btn active" onclick="filterItems('#resource-grid .glass-card', 'all', this)">All</button>
+          <button class="filter-btn" onclick="filterItems('#resource-grid .glass-card', 'english', this)">English</button>
+          <button class="filter-btn" onclick="filterItems('#resource-grid .glass-card', 'gk', this)">GK &amp; Notes</button>
+          <button class="filter-btn" onclick="filterItems('#resource-grid .glass-card', 'worksheet', this)">Worksheets</button>
         </div>
       </div>
 
@@ -433,35 +532,96 @@
           <span class="tag">Worksheet • PDF</span>
           <h3>Primary English Practice Sheet</h3>
           <p>Simple phonics, CVC words, and reading exercises for beginners.</p>
-          <a href="assets/pdfs/sample-worksheet.pdf" download class="btn btn-glow btn-small">Download PDF</a>
+          <div class="card-actions">
+            <button class="btn btn-glow btn-small" onclick="openReader('Primary English Practice Sheet', 'assets/pdfs/sample-worksheet.pdf')">Read Online</button>
+            <a href="assets/pdfs/sample-worksheet.pdf" download class="btn btn-ghost btn-small">Download</a>
+          </div>
         </article>
 
         <article class="glass-card" data-category="gk">
           <span class="tag">Exam Notes • PDF</span>
           <h3>Static GK Revision Notes</h3>
           <p>Concise one-liner notes formatted for quick exam revision.</p>
-          <a href="assets/pdfs/sample-notes.pdf" download class="btn btn-glow btn-small">Download PDF</a>
+          <div class="card-actions">
+            <button class="btn btn-glow btn-small" onclick="openReader('Static GK Revision Notes', 'assets/pdfs/sample-notes.pdf')">Read Online</button>
+            <a href="assets/pdfs/sample-notes.pdf" download class="btn btn-ghost btn-small">Download</a>
+          </div>
         </article>
 
         <article class="glass-card" data-category="english">
           <span class="tag">Grammar • PDF</span>
           <h3>English Grammar Quick Guide</h3>
           <p>Tenses, articles, and common exam rules with examples.</p>
-          <a href="assets/pdfs/grammar-guide.pdf" download class="btn btn-glow btn-small">Download PDF</a>
+          <div class="card-actions">
+            <button class="btn btn-glow btn-small" onclick="openReader('English Grammar Quick Guide', 'assets/pdfs/grammar-guide.pdf')">Read Online</button>
+            <a href="assets/pdfs/grammar-guide.pdf" download class="btn btn-ghost btn-small">Download</a>
+          </div>
         </article>
       </div>
     </section>
 
-    <section id="quiz" class="container section">
-      <h2>Quick Practice Quiz</h2>
-      <div class="glass-card quiz-box" id="quiz-box">
-        <p id="question-text" class="quiz-q">Loading question...</p>
-        <div id="options-container" class="options"></div>
-        <p id="quiz-feedback" class="feedback"></p>
-        <button id="next-btn" class="btn btn-glow" onclick="nextQuestion()" style="display:none;">Next Question</button>
+    <!-- E-Library Section -->
+    <section id="elibrary" class="container section">
+      <div class="section-head">
+        <h2>E-Library (PDF Books)</h2>
+        <div class="filter-bar">
+          <button class="filter-btn active" onclick="filterItems('#book-grid .book-card', 'all', this)">All Books</button>
+          <button class="filter-btn" onclick="filterItems('#book-grid .book-card', 'english', this)">English</button>
+          <button class="filter-btn" onclick="filterItems('#book-grid .book-card', 'gk', this)">GK &amp; Exams</button>
+          <button class="filter-btn" onclick="filterItems('#book-grid .book-card', 'stories', this)">Story Books</button>
+        </div>
+      </div>
+
+      <div class="book-grid" id="book-grid">
+        <!-- Book 1: Read Only + Optional Download -->
+        <article class="book-card" data-category="english">
+          <div class="book-cover">
+            <!-- Real cover lagane ke liye neeche wali line uncomment karein -->
+            <!-- <img src="assets/covers/cvc-workbook.jpg" alt="CVC Words Workbook cover" /> -->
+            <span class="cover-badge">PrepSphere Edition</span>
+            <div class="cover-title">CVC Words &amp; Phonics Workbook</div>
+            <span class="cover-sub">Classes 1–5 • Read &amp; Download</span>
+          </div>
+          <h3>CVC Words Workbook</h3>
+          <p class="book-meta">English • Beginner Level</p>
+          <div class="book-actions">
+            <button class="btn btn-glow" onclick="openReader('CVC Words Workbook', 'assets/pdfs/cvc-workbook.pdf')">Read Online</button>
+            <a href="assets/pdfs/cvc-workbook.pdf" download class="btn btn-ghost">Download PDF</a>
+          </div>
+        </article>
+
+        <!-- Book 2: Read Only Example (Download button hataya hua hai) -->
+        <article class="book-card" data-category="gk">
+          <div class="book-cover" style="background: linear-gradient(155deg, #1b4332 0%, #081c15 100%);">
+            <span class="cover-badge">Read Only</span>
+            <div class="cover-title">Rajasthan GK Handbook</div>
+            <span class="cover-sub">Competitive Exams</span>
+          </div>
+          <h3>Rajasthan GK Handbook</h3>
+          <p class="book-meta">GK • Read Only</p>
+          <div class="book-actions">
+            <button class="btn btn-glow" onclick="openReader('Rajasthan GK Handbook', 'assets/pdfs/rajasthan-gk.pdf')">Read Online</button>
+          </div>
+        </article>
+
+        <!-- Book 3: Read Only + Optional Download -->
+        <article class="book-card" data-category="stories english">
+          <div class="book-cover" style="background: linear-gradient(155deg, #14532d 0%, #052e16 100%);">
+            <span class="cover-badge">Story Book</span>
+            <div class="cover-title">Short Moral Stories</div>
+            <span class="cover-sub">Easy English Reading</span>
+          </div>
+          <h3>Short Moral Stories</h3>
+          <p class="book-meta">Stories • Primary Reading</p>
+          <div class="book-actions">
+            <button class="btn btn-glow" onclick="openReader('Short Moral Stories', 'assets/pdfs/moral-stories.pdf')">Read Online</button>
+            <a href="assets/pdfs/moral-stories.pdf" download class="btn btn-ghost">Download PDF</a>
+          </div>
+        </article>
       </div>
     </section>
 
+    <!-- Blogs -->
     <section id="blog" class="container section">
       <h2>Latest Blog Posts</h2>
       <div class="card-grid">
@@ -482,25 +642,62 @@
     </section>
   </main>
 
+  <!-- PDF Reader Modal -->
+  <div id="pdfModal" class="modal-overlay" onclick="if(event.target===this) closeReader()">
+    <div class="modal-box">
+      <div class="modal-head">
+        <span id="modalTitle">PDF Reader</span>
+        <button class="modal-close" onclick="closeReader()">Close ✕</button>
+      </div>
+      <iframe id="pdfFrame" class="modal-frame" src=""></iframe>
+    </div>
+  </div>
+
   <footer>
     <div class="container">
       <p>© 2026 PrepSphere. Built and hosted on GitHub Pages.</p>
     </div>
   </footer>
 
-  <!-- Interactive 3D Globe Setup -->
   <script>
+    // Filter Cards
+    function filterItems(selector, category, btn) {
+      const bar = btn.closest('.filter-bar');
+      bar.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+
+      document.querySelectorAll(selector).forEach(card => {
+        const cats = card.dataset.category || '';
+        card.style.display = (category === 'all' || cats.includes(category)) ? '' : 'none';
+      });
+    }
+
+    // PDF Reader Modal (Read Only mode with #toolbar=0)
+    function openReader(title, pdfUrl) {
+      document.getElementById('modalTitle').textContent = title;
+      document.getElementById('pdfFrame').src = pdfUrl + '#toolbar=0&navpanes=0';
+      document.getElementById('pdfModal').classList.add('open');
+      document.body.style.overflow = 'hidden';
+    }
+
+    function closeReader() {
+      document.getElementById('pdfModal').classList.remove('open');
+      document.getElementById('pdfFrame').src = '';
+      document.body.style.overflow = '';
+    }
+
+    // Interactive 3D Globe
     (function initGlobe() {
       const container = document.getElementById('globeViz');
       if (!container || typeof Globe === 'undefined') return;
 
       const arcsData = [
-        { startLat: 26.91, startLng: 75.78, endLat: 51.50, endLng: -0.12 },  // Jaipur -> London
-        { startLat: 26.91, startLng: 75.78, endLat: 35.67, endLng: 139.65 }, // Jaipur -> Tokyo
-        { startLat: 26.91, startLng: 75.78, endLat: 25.20, endLng: 55.27 },  // Jaipur -> Dubai
-        { startLat: 26.91, startLng: 75.78, endLat: 40.71, endLng: -74.00 }, // Jaipur -> New York
-        { startLat: 28.61, startLng: 77.20, endLat: 1.35,  endLng: 103.82 }, // Delhi -> Singapore
-        { startLat: 19.07, startLng: 72.87, endLat: -33.86, endLng: 151.20 } // Mumbai -> Sydney
+        { startLat: 26.91, startLng: 75.78, endLat: 51.50, endLng: -0.12 },
+        { startLat: 26.91, startLng: 75.78, endLat: 35.67, endLng: 139.65 },
+        { startLat: 26.91, startLng: 75.78, endLat: 25.20, endLng: 55.27 },
+        { startLat: 26.91, startLng: 75.78, endLat: 40.71, endLng: -74.00 },
+        { startLat: 28.61, startLng: 77.20, endLat: 1.35,  endLng: 103.82 },
+        { startLat: 19.07, startLng: 72.87, endLat: -33.86, endLng: 151.20 }
       ];
 
       const pointsData = [
@@ -538,16 +735,12 @@
       resizeGlobe();
       window.addEventListener('resize', resizeGlobe);
 
-      // Start centered on India
       world.pointOfView({ lat: 24, lng: 78, altitude: 2.15 });
-
       const controls = world.controls();
       controls.autoRotate = true;
       controls.autoRotateSpeed = 0.7;
-      controls.enableZoom = false; // Taaki page scroll smooth rahe
+      controls.enableZoom = false;
     })();
   </script>
-
-  <script src="script.js"></script>
 </body>
 </html>
